@@ -1,6 +1,25 @@
+import { useState } from "react";
+
 const Contact = () => {
+  const [form, setForm] = useState({ name: "", email: "", phone: "", message: "" });
+  const [sent, setSent] = useState(false);
+
+  const handleChange = (e) => {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const subject = encodeURIComponent(`Inquiry from ${form.name || "website visitor"}`);
+    const body = encodeURIComponent(
+      `Name: ${form.name}\nEmail: ${form.email}\nPhone: ${form.phone}\n\n${form.message}`
+    );
+    window.location.href = `mailto:info@cafemoderne.com?subject=${subject}&body=${body}`;
+    setSent(true);
+  };
+
   return (
-    <section className="relative bg-[var(--light-background-color)] w-full">
+    <section className="relative bg-[var(--light-background-color)] w-full" id="contact">
       <div
         className="absolute inset-0 h-[30rem] w-full bg-cover bg-center object-cover brightness-[.25] bg-contact"
         data-landingsite-gallery-type="image"
@@ -44,7 +63,7 @@ const Contact = () => {
               </div>
               <div className="mb-2 font-light tracking-wider sm:text-lg">
                 <i className="fa-solid fa-envelope mr-2" aria-hidden="true"></i>
-                <span>info@cafémoderne.com</span>
+                <span>info@cafemoderne.com</span>
               </div>
               <div className="mb-2 font-light tracking-wider sm:text-lg">
                 <i
@@ -60,10 +79,7 @@ const Contact = () => {
             </div>
           </div>
           <div className="lg:w-1/2">
-            <form
-              className="space-y-6 pt-8 sm:p-8"
-              data-landingsite-contact-form=""
-            >
+            <form className="space-y-6 pt-8 sm:p-8" onSubmit={handleSubmit}>
               <div>
                 <label
                   htmlFor="name"
@@ -72,8 +88,12 @@ const Contact = () => {
                   Your Full Name
                 </label>
                 <input
+                  id="name"
                   type="text"
                   name="name"
+                  required
+                  value={form.name}
+                  onChange={handleChange}
                   className="mt-2 w-full bg-[var(--light-background-color)] p-2 shadow-sm"
                 />
               </div>
@@ -85,8 +105,12 @@ const Contact = () => {
                   Your Email Address
                 </label>
                 <input
+                  id="email"
                   type="email"
                   name="email"
+                  required
+                  value={form.email}
+                  onChange={handleChange}
                   className="mt-2 w-full bg-[var(--light-background-color)] p-2 shadow-sm"
                 />
               </div>
@@ -98,8 +122,11 @@ const Contact = () => {
                   Your Contact Number
                 </label>
                 <input
+                  id="phone"
                   type="tel"
                   name="phone"
+                  value={form.phone}
+                  onChange={handleChange}
                   className="mt-2 w-full bg-[var(--light-background-color)] p-2 shadow-sm"
                 />
               </div>
@@ -111,8 +138,12 @@ const Contact = () => {
                   Message
                 </label>
                 <textarea
+                  id="message"
                   name="message"
                   rows="4"
+                  required
+                  value={form.message}
+                  onChange={handleChange}
                   className="mt-2 w-full bg-[var(--light-background-color)] p-2 shadow-sm"
                 ></textarea>
               </div>
@@ -123,6 +154,11 @@ const Contact = () => {
                 >
                   Send Your Inquiry
                 </button>
+                {sent && (
+                  <p className="mt-3 text-sm text-[var(--dark-text-color)]">
+                    Your email app should have opened with this message ready to send.
+                  </p>
+                )}
               </div>
             </form>
           </div>

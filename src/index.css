@@ -35,6 +35,7 @@
   font-size: 16px;
   line-height: 1.5;
   font-weight: 400;
+  scroll-behavior: smooth;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -44,6 +45,10 @@
 
 body {
   margin: 0;
+}
+
+section[id] {
+  scroll-margin-top: 5.5rem;
 }
 
 a {

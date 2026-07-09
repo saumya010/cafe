@@ -21,7 +21,7 @@ const Hero = () => {
               innovative flavors crafted to make every meal unforgettable.
             </p>
             <a
-              href="/reservations"
+              href="#contact"
               className="inline-block border border-[var(--dark-text-color)] bg-[var(--primary-button-bg-color)] px-[var(--button-padding-x)] py-[var(--button-padding-y)] text-base font-semibold uppercase tracking-widest text-[var(--primary-button-text-color)] hover:bg-[var(--primary-button-hover-bg-color)] hover:text-[var(--primary-button-hover-text-color)]"
             >
               <span>Reserve Your Table</span>

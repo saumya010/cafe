@@ -60,31 +60,31 @@ const Footer = () => {
               Home
             </a>
             <a
-              href="/about-us"
+              href="#about"
               className="mb-2 block font-light text-[var(--light-text-color)]"
             >
               About Us
             </a>
             <a
-              href="/menu"
+              href="#menu"
               className="mb-2 block font-light text-[var(--light-text-color)]"
             >
               Menu
             </a>
             <a
-              href="/gallery"
+              href="#gallery"
               className="gallery-link mb-2 block font-light text-[var(--light-text-color)]"
             >
               Gallery
             </a>
             <a
-              href="/reservations"
+              href="#contact"
               className="mb-2 block font-light text-[var(--light-text-color)]"
             >
               Reservations
             </a>
             <a
-              href="/contact"
+              href="#contact"
               className="mb-2 block font-light text-[var(--light-text-color)]"
             >
               Contact
@@ -106,7 +106,7 @@ const Footer = () => {
                 className="fa-solid fa-envelope mr-2 w-6 flex-none text-[var(--primary-color)]"
                 aria-hidden="true"
               ></i>
-              <span className="w-[90%] break-words">info@cafémoderne.com</span>
+              <span className="w-[90%] break-words">info@cafemoderne.com</span>
             </div>
             <div className="mb-2 flex flex-row font-light tracking-wider text-[var(--light-text-color)] items-center">
               <i

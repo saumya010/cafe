@@ -15,6 +15,7 @@ const Card = ({ image, name, description, title }) => {
         className="mb-8 h-[75px] w-[75px] rounded-full object-cover"
         src={image}
         alt={name}
+        loading="lazy"
       />
       <div className="mb-2">
         <i

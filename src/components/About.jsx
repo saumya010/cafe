@@ -2,7 +2,7 @@ import AboutImage from "../assets/images/about-image.webp";
 
 const About = () => {
   return (
-    <section className="py-4 md:py-8 code-section" id="sn7i3fi">
+    <section className="py-4 md:py-8 code-section" id="about">
       <div className="container mx-auto py-12 xl:px-12 2xl:px-36">
         <div className="flex flex-col items-stretch lg:flex-row">
           <div className="relative flex-1 p-10 lg:w-1/2">
@@ -63,7 +63,7 @@ const About = () => {
               </div>
             </div>
             <a
-              href="/reservations"
+              href="#contact"
               className="inline-block bg-[var(--primary-button-bg-color)] px-[var(--button-padding-x)] py-[var(--button-padding-y)] text-base font-semibold uppercase tracking-widest text-[var(--primary-button-text-color)] hover:bg-[var(--primary-button-hover-bg-color)] hover:text-[var(--primary-button-hover-text-color)]"
             >
               Reserve Your Table

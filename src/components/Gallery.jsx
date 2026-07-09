@@ -5,9 +5,18 @@ import Gallery4 from "../assets/images/gallery-4.webp";
 import Gallery5 from "../assets/images/gallery-5.webp";
 import Gallery6 from "../assets/images/gallery-6.webp";
 
+const images = [
+  { src: Gallery1, alt: "Plated dish at Café Moderne" },
+  { src: Gallery2, alt: "Café Moderne dining room" },
+  { src: Gallery3, alt: "Chef preparing a dish" },
+  { src: Gallery4, alt: "Signature dessert" },
+  { src: Gallery5, alt: "Café Moderne bar area" },
+  { src: Gallery6, alt: "Guests dining at Café Moderne" },
+];
+
 const Gallery = () => {
   return (
-    <section className="bg-[var(--light-background-color)] w-full">
+    <section className="bg-[var(--light-background-color)] w-full" id="gallery">
       <div className="container relative z-10 mx-auto py-24 xl:px-12 2xl:px-36">
         <h3 className="pb-4 text-center text-base font-medium uppercase tracking-widest text-[var(--primary-color)]">
           Gallery
@@ -18,44 +27,16 @@ const Gallery = () => {
           </span>
         </h2>
         <div className="grid grid-cols-2 gap-x-6 gap-y-6 lg:grid-cols-3">
-          <img
-            className="aspect-square object-cover"
-            src={Gallery1}
-            alt="Gallery"
-            data-landingsite-gallery-type="image"
-          />
-          <img
-            className="aspect-square object-cover"
-            src={Gallery2}
-            alt="Gallery"
-            data-landingsite-gallery-type="image"
-          />
-          <img
-            className="aspect-square object-cover"
-            src={Gallery3}
-            alt="Gallery"
-            data-landingsite-gallery-type="image"
-          />
-          <img
-            className="aspect-square object-cover"
-            src={Gallery4}
-            alt="Gallery"
-            data-auth-src="null"
-            data-landingsite-gallery-type="image"
-          />
-          <img
-            className="aspect-square object-cover"
-            src={Gallery5}
-            alt="Gallery"
-            data-auth-src="null"
-            data-landingsite-gallery-type="image"
-          />
-          <img
-            className="aspect-square object-cover"
-            src={Gallery6}
-            alt="Gallery"
-            data-landingsite-gallery-type="image"
-          />
+          {images.map(({ src, alt }) => (
+            <img
+              key={src}
+              className="aspect-square object-cover"
+              src={src}
+              alt={alt}
+              loading="lazy"
+              data-landingsite-gallery-type="image"
+            />
+          ))}
         </div>
       </div>
     </section>

@@ -1,6 +1,6 @@
 const Offerings = () => {
   return (
-    <section className="relative w-full">
+    <section className="relative w-full" id="menu">
       <div
         className="absolute inset-0 h-[30rem] w-full bg-cover bg-center object-cover brightness-[.25] bg-offerings"
         data-landingsite-gallery-type="image"
